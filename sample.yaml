@@ -1,0 +1,112 @@
+llm:
+  type: ""
+  model: ""
+  api_key: ""
+
+agents:
+  - name: "Patient_Data_Collector_Agent"
+    agent_description: "Responsible for initiating the handover process and securely retrieving all required patient data from multiple integrated clinical and contextual data sources"
+    tools:
+      - tool_name: "Clinical_Data_Retriever"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Retrieves patient data from primary clinical systems like EHR, laboratory, pharmacy and imaging systems."
+          tool_body: |
+          prompt: Retrieve the patient data from the resources provided. The data contains the patient's report.
+
+      - tool_name: "Contextual_History_Retriever"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Fetches contextual and historical patient data from the MongoDB Atlas repository."
+          tool_body: |
+          prompt: "Used to fetch the historical reports and diagnoses of the patient from the database."
+
+    instructions: "Responsible for initiating the handover process and securely retrieving all required patient data from multiple integrated clinical and contextual data sources using the provided tools"
+
+  - name: "Clinical_Analysis_Agent"
+    agent_description: "Analyzes the collected patient data for compliance with SOP standards and performs ontology-based clinical reasoning to suggest potential diagnoses and flag inconsistencies."
+    tools:
+      - tool_name: "Data_Compliance_Validator"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Checks the completeness of patient data against SOP and regulatory standards."
+          tool_body: |
+          prompt: "Check whether there are any missing data in the provided patient data and validate it."
+
+      - tool_name: "Ontology_Based_Reasoner"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Uses medical ontologies (ICD-10, SNOMED CT) to correlate symptoms and findings with potential diagnoses."
+          tool_body: |
+          prompt: "Used to map the ICD-10 and SNOMED CT to the potential diagnoses. Also mention the risk factors appearing in the medical report."
+
+    instructions: "Used to analyze the collected patient data for compliance with SOP standards and performs ontology-based clinical reasoning to suggest potential diagnoses and flag inconsistencies."
+
+  - name: "Handover_Summary_Generator_Agent"
+    agent_description: "Generates a structured, AI-powered handover summary based on the analyzed and validated patient data."
+    tools:
+      - tool_name: "Structured_Summary_Creator"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Creates a structured and comprehensive clinical handover summary document."
+          tool_body: |
+          prompt: "Create a proper structured handover summary using all the required data that are important for the caregiver handover."
+
+    instructions: "Generate a structured handover summary based on the analyzed and validated patient data."
+
+  - name: "Handover_Communication_Agent"
+    agent_description: "Manages the delivery of the handover summary to the incoming caregiver, sends notifications, and tracks the final acknowledgement."
+    tools:
+      - tool_name: "Summary_Delivery_Notifier tool"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Delivers the summary to the caregiver's dashboard and mobile app and sends a notification."
+          tool_body: |
+          prompt: "Send the notification to the next caregiver with the summary of the procedures."
+
+      - tool_name: "Acknowledgement_Tracker"
+        type: custom_tool
+        config:
+          url: ""
+          tool_description: "Logs the receipt and acknowledgement of the handover summary by the incoming caregiver for audit purposes."
+          tool_body: |
+          prompt: "Log the reciept when the handover summary is has been sent to the next caregiver"
+
+    instructions: "Manages the delivery of the handover summary to the incoming caregiver, sends notifications, and tracks the final acknowledgement"
+
+workflow:
+  name: "Smart Care Patient Handover"
+  nodes:
+    - name: Supervisor
+      type: input
+      next:
+        - Patient_Data_Collector_Agent
+    - name: Patient_Data_Collector_Agent
+      type: agent
+      agent: Patient_Data_Collector_Agent
+      next:
+        - Clinical_Analysis_Agent
+    - name: Clinical_Analysis_Agent
+      type: agent
+      agent: Clinical_Analysis_Agent
+      next:
+        - Handover_Summary_Generator_Agent
+    - name: Handover_Summary_Generator_Agent
+      type: agent
+      agent: Handover_Summary_Generator_Agent
+      next:
+        - Handover_Communication_Agent
+    - name: Handover_Communication_Agent
+      type: agent
+      agent: Handover_Communication_Agent
+      next:
+        - communication_agent
+    - name: communication_agent
+      type: agent
+      agent: communication_agent
