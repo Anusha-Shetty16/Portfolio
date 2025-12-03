@@ -1,3 +1,31 @@
+export const poc_completed = 20;
+export const no_of_technologies = 6;
+
+export const award_list = [
+  {
+    id: 1,
+    title: "Bravo Individual Award",
+    description:
+      "Received the Bravo Individual Award for building a GenAI chatbot accelerator for XR applications.",
+    company: "Persistent Systems Ltd.",
+  },
+  {
+    id: 2,
+    title: "Bravo Team Award",
+    description:
+      "Honored with the Bravo Team Award for building a structured Computer Vision (YOLO) PoC.",
+    company: "Persistent Systems Ltd.",
+  },
+  {
+    id: 3,
+    title: "Bravo Team Award",
+    description:
+      "Received the Bravo Team Award for building an accelerator Process Intel",
+    company: "Persistent Systems Ltd.",
+  },
+];
+
+export const awards = award_list.length;
 export const experiences = [
   {
     id: 1,
@@ -43,5 +71,43 @@ export const experiences = [
           "Received the Bravo Team Award for continued excellence in team collaboration and project delivery.",
       },
     ],
+  },
+];
+
+export const skills = [
+  "Python",
+  "Generative AI",
+  "LangChain",
+  "LangGraph",
+  "Prompt Engineering",
+  "System Commands",
+  "SQL",
+  "MongoDB",
+];
+
+export const education = [
+  {
+    id: 1,
+    college: "IIT Madras",
+    degree: "BS in Data Science",
+    startYear: 2024,
+    endYear: "Present",
+  },
+  {
+    id: 2,
+    college:
+      "KLE Dr. M. S. Sheshgiri College of Engineering and Technology, Belagavi",
+    degree: "Bachelor of Engineering in Electronics and Communication",
+    startYear: 2018,
+    endYear: 2022,
+  },
+];
+
+export const certifications = [
+  {
+    id: 1,
+    title: "Azure AI-900 Fundamentals",
+    issuer: "Microsoft",
+    year: 2023,
   },
 ];

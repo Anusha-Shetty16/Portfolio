@@ -10,10 +10,32 @@ import {
   MdCardMembership,
   MdAutoAwesome,
 } from "react-icons/md";
-import { FaFileDownload } from "react-icons/fa";
-import { FaArrowAltCircleRight, FaArrowCircleDown } from "react-icons/fa";
+import {
+  FaFileDownload,
+  FaLightbulb,
+  FaPaintBrush,
+  FaArrowAltCircleRight,
+  FaArrowCircleDown,
+  FaQuestion,
+} from "react-icons/fa";
+import { IoRocket } from "react-icons/io5";
+import { RiAwardFill } from "react-icons/ri";
+import { FaBook } from "react-icons/fa6";
+import { BiSolidPlaneAlt } from "react-icons/bi";
+import { GiCoffeeCup } from "react-icons/gi";
+import { PiCertificateFill } from "react-icons/pi";
+import { TiTick } from "react-icons/ti";
 
-import { experiences } from "../data/experiences";
+import {
+  experiences,
+  poc_completed,
+  no_of_technologies,
+  awards,
+  award_list,
+  skills,
+  education,
+  certifications,
+} from "../data/experiences";
 
 const LifeAtWork = () => {
   const profilePhotoUrl = "/profile.jpeg";
@@ -90,7 +112,7 @@ const LifeAtWork = () => {
           >
             <span className="btn-icon">
               <FaFileDownload />
-            </span>{" "}
+            </span>
             Download Resume
           </a>
         </div>
@@ -187,16 +209,6 @@ const LifeAtWork = () => {
             </div>
             <div className="modal-body">
               <div className="timeline">
-                {/* {experiences[0].timeline.map((item, index) => (
-                  <div key={index} className="timeline-item">
-                    <div className="timeline-dot"></div>
-                    <div className="timeline-content">
-                      <div className="timeline-date">{item.date}</div>
-                      <h3>{item.title}</h3>
-                      <p>{item.description}</p>
-                    </div>
-                  </div>
-                ))} */}
                 {experiences.map((exp) => (
                   <div key={exp.id} className="experience-section">
                     <h2>{exp.company}</h2>
@@ -222,6 +234,202 @@ const LifeAtWork = () => {
       )}
 
       {/* Stats Dashboard */}
+      <div className="stats-section">
+        <div className="section-title">
+          <div className="title-icon">
+            <MdBarChart />
+          </div>
+          Impact & Metrics
+        </div>
+        <div className="stats-grid">
+          <div className="stat-card">
+            <div className="stat-number">{poc_completed}+</div>
+            <div className="stat-label">PoCs Completed</div>
+            <div className="stat-icon">
+              <IoRocket />
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-number">
+              {calculateCompanyDuration(new Date("2022-08-04")).totaldays}+
+            </div>
+            <div className="stat-label">Days of Innovation</div>
+            <div className="stat-icon">
+              <FaLightbulb />
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-number">{no_of_technologies}+</div>
+            <div className="stat-label">Ongoing Learning Technologies</div>
+            <div className="stat-icon">
+              <MdAutoAwesome />
+            </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-number">{awards}</div>
+            <div className="stat-label">Awards & Recognitions</div>
+            <div className="stat-icon">
+              <RiAwardFill />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Awards Section */}
+      <div className="awards-section">
+        <div className="section-title">
+          <div className="title-icon">
+            <MdEmojiEvents />
+          </div>
+          Awards & Recognitions
+        </div>
+        <div className="awards-grid">
+          {award_list.map((award) => (
+            <div key={award.id} className="award-card">
+              <h3 className="award-title">{award.title}</h3>
+              <p className="award-description">{award.description}</p>
+              <span className="award-company">{award.company}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Skills Section */}
+      <div className="skills-section">
+        <div className="section-title">
+          <div className="title-icon">
+            <MdComputer />
+          </div>
+          Skills & Expertise
+        </div>
+        <div className="skills-container">
+          {skills.map((skill, index) => (
+            <div key={index} className="skill-tag">
+              {skill}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Education & Certifications Section */}
+      <div className="dual-section">
+        <div className="education-section">
+          <div className="section-title">
+            <div className="title-icon">
+              <MdSchool />
+            </div>
+            Education
+          </div>
+          <div className="education-card">
+            {education.map((edu) => (
+              <div key={edu.id} className="education-item">
+                <h3 className="education-college">
+                  <TiTick /> {edu.college}
+                </h3>
+                <h3 className="education-degree">{edu.degree}</h3>
+                <p className="education-years">
+                  {edu.startYear} - {edu.endYear}
+                </p>
+                <span>-----</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="certifications-section">
+          <div className="section-title">
+            <div className="title-icon">
+              <PiCertificateFill />
+            </div>
+            Certifications
+          </div>
+          <div className="cert-card">
+            {certifications.map((cert) => (
+              <>
+                <div className="cert-badge">
+                  <span className="cert-icon">
+                    <TiTick />
+                  </span>
+                </div>
+                <div key={cert.id} className="cert-info">
+                  <h3 className="cert-title">{cert.title}</h3>
+                  <p className="cert-issuer">{cert.issuer}</p>
+                  <p className="cert-year">{cert.year}</p>
+                </div>
+              </>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* Fun Personal Section */}
+      <div className="personal-section">
+        <div className="section-title">
+          <div className="title-icon">
+            <MdAutoAwesome />
+          </div>
+          When I'm Not Coding...
+        </div>
+        <div className="personal-grid">
+          <div className="personal-card">
+            <div className="personal-icon">
+              <FaPaintBrush />
+            </div>
+            <h3>Sketching</h3>
+            <p>Bringing imagination to life on paper</p>
+          </div>
+          <div className="personal-card">
+            <div className="personal-icon">
+              <FaBook />
+            </div>
+            <h3>Reading books</h3>
+            <p>Exploring new worlds and ideas</p>
+          </div>
+          <div className="personal-card">
+            <div className="personal-icon">💃</div>
+            <h3>Dance</h3>
+            <p>Finding rhythm in movement and expression</p>
+          </div>
+          <div className="personal-card">
+            <div className="personal-icon">
+              <BiSolidPlaneAlt />
+            </div>
+            <h3>Travel</h3>
+            <p>Discovering cultures and creating memories</p>
+          </div>
+        </div>
+
+        <div className="fun-facts">
+          <div className="fun-fact-card">
+            <div className="fun-fact-icon">
+              <FaQuestion />
+            </div>
+            <p className="fun-fact-text">
+              <strong>Fun Fact:</strong> I believe the best code is written in
+              pairs! Some of my proudest achievements came from collaborative
+              pair programming sessions where two minds are merged to solve
+              complex problems together.
+            </p>
+          </div>
+          <div className="fun-fact-card">
+            <div className="fun-fact-icon">
+              <GiCoffeeCup />
+            </div>
+            <p className="fun-fact-text">
+              <strong>Fuel of Choice:</strong> Tea over coffee, always! A warm
+              cup of tea is my perfect companion during long coding sessions,
+              keeping me refreshed and focused.
+            </p>
+          </div>
+          <div className="fun-fact-card quote-card">
+            <div className="fun-fact-icon">“</div>
+            <p className="ai-quote">
+              The question of whether a computer can think is no more
+              interesting than the question of whether a submarine can swim.
+            </p>
+            <p className="quote-author">- Edsger W. Dijkstra</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
