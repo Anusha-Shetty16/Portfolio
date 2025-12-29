@@ -39,6 +39,7 @@ import {
 
 const LifeAtWork = () => {
   const profilePhotoUrl = "/profile.jpeg";
+
   const [expandedCompany, setExpandedCompany] = useState(null);
   const [showJourneyModal, setShowJourneyModal] = useState(false);
   const [imageError, setImageError] = useState(false);

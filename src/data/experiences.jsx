@@ -6,21 +6,28 @@ export const award_list = [
     id: 1,
     title: "Bravo Individual Award",
     description:
-      "Received the Bravo Individual Award for building a GenAI chatbot accelerator for XR applications.",
+      "Received the Bravo Individual Award for an amazing contribution in building the XRGen accelerator for XR Solutions using different GenAI models. The accelerator is being used in multiple XR use cases.",
     company: "Persistent Systems Ltd.",
   },
   {
     id: 2,
     title: "Bravo Team Award",
     description:
-      "Honored with the Bravo Team Award for building a structured Computer Vision (YOLO) PoC.",
+      "Honored with the Bravo Team Award for building a structured Computer Vision (YOLO) that is the WebXR Accelerator.",
     company: "Persistent Systems Ltd.",
   },
   {
     id: 3,
     title: "Bravo Team Award",
     description:
-      "Received the Bravo Team Award for building an accelerator Process Intel",
+      "Received the Bravo Team Award for building the multiple customer demos within a short period of time",
+    company: "Persistent Systems Ltd.",
+  },
+  {
+    id: 4,
+    title: "Bravo Team Award",
+    description:
+      "Received the Bravo Team Award for building the ProcessIntel Accelerator that gained high interests and popularity within the clients.",
     company: "Persistent Systems Ltd.",
   },
 ];
@@ -36,7 +43,7 @@ export const experiences = [
     timeline: [
       {
         date: "August 2022",
-        title: "Joined Persistent Systems Ltd. as Software Engineer",
+        title: "Joined Persistent Systems Ltd. as **Software Engineer**",
         description:
           "Started my journey at Persistent Systems Ltd., contributing to various software development projects and honing my skills in Generative AI.",
       },
@@ -60,9 +67,15 @@ export const experiences = [
       },
       {
         date: "2024",
-        title: "Promoted to Senior Software Engineer",
+        title: "Promoted to **Senior Software Engineer**",
         description:
           "Elevated to the role of Senior Software Engineer in recognition of my contributions and leadership in software development initiatives.",
+      },
+      {
+        date: "2024",
+        title: "Bravo Team Award",
+        description:
+          "Honored with the Team Award for building client demos in a short period of time.",
       },
       {
         date: "2025",
@@ -83,6 +96,7 @@ export const skills = [
   "System Commands",
   "SQL",
   "MongoDB",
+  "Research & Experimentation",
 ];
 
 export const education = [

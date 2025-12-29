@@ -101,6 +101,13 @@
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
 .project-card {
   background: white;
   border-radius: 16px;

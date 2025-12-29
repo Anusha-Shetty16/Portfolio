@@ -28,7 +28,7 @@ function Projects() {
     };
   }, [selectedProject]);
 
-  const categories = ["All", "GenAI", "Computer Vision", "Full Stack"];
+  const categories = ["All", "GenAI", "Computer Vision", "Agentic AI"];
 
   const filteredProjects =
     selectedCategory === "All"
