@@ -106,6 +106,9 @@ function Footer() {
             <span className="footer-tag">LangChain</span>
             <span className="footer-tag">LangGraph</span>
             <span className="footer-tag">Prompt Engineering</span>
+            <span className="footer-tag">Multi-Agentic Frameworks</span>
+            <span className="footer-tag">SQL</span>
+            <span className="footer-tag">MCP</span>
           </div>
         </div>
       </div>

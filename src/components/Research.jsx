@@ -17,10 +17,9 @@ function Research() {
   const categories = [
     "All",
     "GenAI Frameworks",
-    "Prompt Engineering",
+    "Automation Tools",
     "Computer Vision",
-    "Cloud AI",
-    "AI Systems",
+    "Cloud AI/ Remote AI",
   ];
 
   const filteredResearch =
@@ -167,7 +166,7 @@ function Research() {
               </p>
               <p className="research-motivation">{topic.motivation}</p>
 
-              <div className="research-tech-tags">
+              {/* <div className="research-tech-tags">
                 {topic.technologies.slice(0, 3).map((tech, index) => (
                   <span key={index} className="tech-tag-small">
                     {tech}
@@ -178,7 +177,7 @@ function Research() {
                     +{topic.technologies.length - 3}
                   </span>
                 )}
-              </div>
+              </div> */}
               <button
                 className="research-details-btn"
                 onClick={() => openModal(topic)}
@@ -248,7 +247,7 @@ function Research() {
                 </ul>
               </div>
 
-              <div className="modal-section">
+              {/* <div className="modal-section">
                 <h3>Technologies and Tools</h3>
                 <div className="modal-tech-grid">
                   {selectedResearch.technologies.map((tech, index) => (
@@ -257,13 +256,17 @@ function Research() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
               <div className="modal-section">
                 <h3>Learning Resources</h3>
                 <ul className="resources-list">
                   {selectedResearch.resources.map((resource, index) => (
-                    <li key={index}>{resource}</li>
+                    <li key={index}>
+                      <a href={resource} target="_blank">
+                        {resource}
+                      </a>
+                    </li>
                   ))}
                 </ul>
               </div>
