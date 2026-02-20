@@ -30,6 +30,13 @@ export const award_list = [
       "Received the Bravo Team Award for building the ProcessIntel Accelerator that gained high interests and popularity within the clients.",
     company: "Persistent Systems Ltd.",
   },
+  {
+    id: 5,
+    title: "Bravo Team Award",
+    description:
+      "Received the Bravo Team Award for continued excellence in team collaboration and project delivery and also for being a useful resource for making the team win Google Hackathon.",
+    company: "Persistent Systems Ltd.",
+  },
 ];
 
 export const awards = award_list.length;
@@ -82,6 +89,12 @@ export const experiences = [
         title: "Bravo Team Award",
         description:
           "Received the Bravo Team Award for continued excellence in team collaboration and project delivery.",
+      },
+      {
+        date: "2026",
+        title: "Bravo Team Award",
+        description:
+          "Received the Bravo Team Award for continued excellence in team collaboration and project delivery and also for being a useful resource for making the team win Google Hackathon.",
       },
     ],
   },
