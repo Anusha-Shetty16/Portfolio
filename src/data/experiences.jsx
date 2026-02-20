@@ -83,6 +83,12 @@ export const experiences = [
         description:
           "Received the Bravo Team Award for continued excellence in team collaboration and project delivery.",
       },
+      {
+        date: "2026",
+        title: "Bravo Team Award",
+        description:
+          "Received the Bravo Team Award for continued excellence in team collaboration and project delivery and also for being a useful resource for making the team win Google Hackathon.",
+      },
     ],
   },
 ];
