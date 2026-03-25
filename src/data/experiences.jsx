@@ -96,6 +96,12 @@ export const experiences = [
         description:
           "Received the Bravo Team Award for continued excellence in team collaboration and project delivery and also for being a useful resource for making the team win Google Hackathon.",
       },
+      {
+        date: "2026",
+        title: "Certified in Google Cloud Generative AI Leader",
+        description:
+          "Achieved certification in Google Cloud Generative AI Leader, demonstrating expertise in leveraging generative AI technologies.",
+      },
     ],
   },
 ];
@@ -136,5 +142,11 @@ export const certifications = [
     title: "Azure AI-900 Fundamentals",
     issuer: "Microsoft",
     year: 2023,
+  },
+  {
+    id: 2,
+    title: "Google Cloud Generative AI Leader",
+    issuer: "Google Cloud",
+    year: 2026,
   },
 ];
