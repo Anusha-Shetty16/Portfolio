@@ -36,12 +36,14 @@ import {
   education,
   certifications,
 } from "../data/experiences";
+import { books } from "../data/books";
 
 const LifeAtWork = () => {
   const profilePhotoUrl = "/profile.jpeg";
 
   const [expandedCompany, setExpandedCompany] = useState(null);
   const [showJourneyModal, setShowJourneyModal] = useState(false);
+  const [showBooksModal, setShowBooksModal] = useState(false);
   const [imageError, setImageError] = useState(false);
 
   const handleImageError = () => {
@@ -234,6 +236,36 @@ const LifeAtWork = () => {
         </div>
       )}
 
+      {showBooksModal && (
+        <div className="modal-overlay" onClick={() => setShowBooksModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h3>My Reading Journey</h3>
+              <button
+                className="modal-close"
+                onClick={() => setShowBooksModal(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="modal-body">
+              <div className="books-grid">
+                {books.map((book) => (
+                  <div key={book.id} className="book-card">
+                    <img
+                      src={book.cover}
+                      alt={book.title}
+                      className="book-cover"
+                    />
+                    <h3 className="book-title">{book.title}</h3>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Stats Dashboard */}
       <div className="stats-section">
         <div className="section-title">
@@ -378,7 +410,11 @@ const LifeAtWork = () => {
             <h3>Sketching</h3>
             <p>Bringing imagination to life on paper</p>
           </div>
-          <div className="personal-card">
+          <div
+            className="personal-card"
+            onClick={() => setShowBooksModal(true)}
+            style={{ cursor: "pointer" }}
+          >
             <div className="personal-icon">
               <FaBook />
             </div>
