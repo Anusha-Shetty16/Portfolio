@@ -37,6 +37,13 @@ export const award_list = [
       "Received the Bravo Team Award for continued excellence in team collaboration and project delivery and also for being a useful resource for making the team win Google Hackathon.",
     company: "Persistent Systems Ltd.",
   },
+  {
+    id: 6,
+    title: "Top Talent",
+    description:
+      "Recognized as a Top Talent for continuous hard-work and contributions to the company.",
+    company: "Persistent Systems Ltd.",
+  },
 ];
 
 export const awards = award_list.length;
@@ -101,6 +108,30 @@ export const experiences = [
         title: "Certified in Google Cloud Generative AI Leader",
         description:
           "Achieved certification in Google Cloud Generative AI Leader, demonstrating expertise in leveraging generative AI technologies.",
+      },
+      {
+        date: "April 2026",
+        title: "Promoted to **Lead Software Engineer**",
+        description:
+          "Promoted to the role of Lead Software Engineer in recognition of my contributions and leadership in software development initiatives.",
+      },
+      {
+        date: "April 2026",
+        title: "Promoted to **Lead Software Engineer**",
+        description:
+          "Promoted to the role of Lead Software Engineer in recognition of my contributions and leadership in software development initiatives.",
+      },
+      {
+        date: "April 2026",
+        title: "Promoted to **Lead Software Engineer**",
+        description:
+          "Promoted to the role of Lead Software Engineer in recognition of my contributions and leadership in software development initiatives.",
+      },
+      {
+        date: "May 2026",
+        title: "Recognized as Top Talent",
+        description:
+          "Recognized as Top Talent for continuous hard-work and contribution to the company.",
       },
     ],
   },

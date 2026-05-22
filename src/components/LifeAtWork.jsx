@@ -410,16 +410,22 @@ const LifeAtWork = () => {
             <h3>Sketching</h3>
             <p>Bringing imagination to life on paper</p>
           </div>
-          <div
-            className="personal-card"
-            onClick={() => setShowBooksModal(true)}
-            style={{ cursor: "pointer" }}
-          >
+          <div className="personal-card reading-card">
             <div className="personal-icon">
               <FaBook />
             </div>
             <h3>Reading books</h3>
             <p>Exploring new worlds and ideas</p>
+            <button
+              className="library-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowBooksModal(true);
+              }}
+              aria-label="Open my book library"
+            >
+              <FaBook />
+            </button>
           </div>
           <div className="personal-card">
             <div className="personal-icon">💃</div>

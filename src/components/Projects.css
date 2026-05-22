@@ -180,6 +180,11 @@
   color: white;
 }
 
+.badge.type-hackathon {
+  background: linear-gradient(135deg, #a9e949 0%, #00f2f2 100%);
+  color: white;
+}
+
 .badge.type-production {
   background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
   color: white;

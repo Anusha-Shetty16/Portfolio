@@ -1613,3 +1613,38 @@
   margin: 0;
   line-height: 1.2;
 }
+
+.personal-card.reading-card {
+  position: relative;
+}
+
+.library-btn {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  padding: 0.45rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #667eea;
+  background: #667eea;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease;
+}
+
+.library-btn:hover,
+.library-btn:focus {
+  background: #5a6ee2;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.library-btn:active {
+  transform: translateY(0);
+}

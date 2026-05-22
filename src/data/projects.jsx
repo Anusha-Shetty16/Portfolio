@@ -112,4 +112,34 @@ export const projects = [
       "Addressed cross-framework interoperability, consistent state and context management, and debugging of distributed multi-agent behaviors in cloud-scale environments.",
     award: "Bravo Team Award",
   },
+  {
+    id: 5,
+    title: "Insurance Chatbot",
+    category: "GenAI",
+    type: "Hackathon",
+    description:
+      "Built an insurance chatbot that can answer user queries related to insurance policies, claims, and coverage. The chatbot uses a large language model to understand user questions and provide accurate and helpful responses based on the retrieved information.",
+    technologies: [
+      "Python",
+      "Langchain",
+      "FastAPI",
+      "Uvicorn",
+      "RAG",
+      "Vector DB",
+      "FAISS",
+    ],
+    duration: "",
+    role: "Software Engineer @ PSL",
+    keyFeatures: [
+      "Used RAG (Retrieval-Augmented Generation) to enhance the chatbot's ability to provide accurate and contextually relevant responses by retrieving information from a vector database (FAISS) containing insurance-related documents and FAQs.",
+      "Implemented a user-friendly interface for users to interact with the chatbot, allowing them to ask questions about insurance policies, claims, and coverage.",
+      "Used LLM to understand user queries and generate helpful responses, improving customer support and engagement in the insurance domain.",
+      "Used langchain to manage the conversation flow and integrate various components of the chatbot, ensuring a seamless user experience.",
+    ],
+    impact:
+      "Improved customer support and engagement in the insurance domain by providing accurate and contextually relevant responses to user queries.",
+    challenges:
+      "Ensuring to avoid hallucinations and providing accurate information from the vector database, as well as managing the conversation flow effectively to handle a wide range of insurance-related queries.",
+    award: null,
+  },
 ];
