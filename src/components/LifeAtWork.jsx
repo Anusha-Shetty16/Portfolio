@@ -36,14 +36,15 @@ import {
   education,
   certifications,
 } from "../data/experiences";
-import { books } from "../data/books";
+// import { books } from "../data/books";
 
 const LifeAtWork = () => {
-  const profilePhotoUrl = "/profile.jpeg";
+  // const profilePhotoUrl = "/profile.jpeg";
+  const profilePhotoUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
 
   const [expandedCompany, setExpandedCompany] = useState(null);
   const [showJourneyModal, setShowJourneyModal] = useState(false);
-  const [showBooksModal, setShowBooksModal] = useState(false);
+  // const [showBooksModal, setShowBooksModal] = useState(false);
   const [imageError, setImageError] = useState(false);
 
   const handleImageError = () => {
@@ -109,7 +110,8 @@ const LifeAtWork = () => {
         </div>
         <div className="profile-sections">
           <a
-            href="/resume.pdf"
+            // href="/resume.pdf"
+            href={`${import.meta.env.BASE_URL}resume.pdf`}
             download="Anusha_Shetty_Resume.pdf"
             className="download-resume-btn"
           >
@@ -236,7 +238,7 @@ const LifeAtWork = () => {
         </div>
       )}
 
-      {showBooksModal && (
+      {/* {showBooksModal && (
         <div className="modal-overlay" onClick={() => setShowBooksModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
@@ -264,7 +266,7 @@ const LifeAtWork = () => {
             </div>
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Stats Dashboard */}
       <div className="stats-section">
@@ -416,7 +418,7 @@ const LifeAtWork = () => {
             </div>
             <h3>Reading books</h3>
             <p>Exploring new worlds and ideas</p>
-            <button
+            {/* <button
               className="library-btn"
               onClick={(e) => {
                 e.stopPropagation();
@@ -425,7 +427,7 @@ const LifeAtWork = () => {
               aria-label="Open my book library"
             >
               <FaBook />
-            </button>
+            </button> */}
           </div>
           <div className="personal-card">
             <div className="personal-icon">💃</div>

@@ -44,6 +44,12 @@ export const award_list = [
       "Recognized as a Top Talent for continuous hard-work and contributions to the company.",
     company: "Persistent Systems Ltd.",
   },
+  {
+    id: 7,
+    title: "Annual Award 2026",
+    description: "Team Excellence Award (Delivery)",
+    company: "Persistent Systems Ltd.",
+  },
 ];
 
 export const awards = award_list.length;
@@ -133,6 +139,12 @@ export const experiences = [
         description:
           "Recognized as Top Talent for continuous hard-work and contribution to the company.",
       },
+      {
+        date: "October 2026",
+        title: "Annual Award",
+        description:
+          "Received the Annual Team Excellence Award (Delivery) for exceptional team contribution and delivery excellence.",
+      },
     ],
   },
 ];
@@ -147,6 +159,7 @@ export const skills = [
   "SQL",
   "MongoDB",
   "Research & Experimentation",
+  "Google ADK",
 ];
 
 export const education = [
@@ -178,6 +191,12 @@ export const certifications = [
     id: 2,
     title: "Google Cloud Generative AI Leader",
     issuer: "Google Cloud",
+    year: 2026,
+  },
+  {
+    id: 3,
+    title: "Claude Fundamentals Developer, Foundation",
+    issuer: "Anthropic",
     year: 2026,
   },
 ];
